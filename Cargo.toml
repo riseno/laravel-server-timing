@@ -1,6 +1,6 @@
 [package]
 name = "laravel-server-timing"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
 description = "A Server-Timing header for Laravel Rust: where each request's time went, in the browser's devtools."
@@ -13,12 +13,12 @@ categories = ["web-programming", "development-tools::profiling"]
 exclude = [".env", "*.sqlite*"]
 
 [dependencies]
-laravel = { package = "laravel-rust", version = "=0.2.0", default-features = false }
+laravel = { package = "laravel-rust", version = "=0.3.0", default-features = false }
 # Already in laravel-rust's dependency tree.
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", default-features = false, features = ["registry", "std"] }
 
 [dev-dependencies]
 # SQLite for the queries the tests time.
-laravel = { package = "laravel-rust", version = "=0.2.0", default-features = false, features = ["database-sqlite"] }
+laravel = { package = "laravel-rust", version = "=0.3.0", default-features = false, features = ["database-sqlite"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }

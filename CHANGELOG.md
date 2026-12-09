@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.2.0
+
+- Supports `laravel-rust` 0.3.0, which it now requires. For `laravel-rust` 0.2, stay on 0.1.
+- No changes to the crate's API: 0.3.0's breaking changes (the database drivers, CSRF's `403`, fallbacks) don't touch it. Laravel's spans keep their names and targets, so the metrics are the same, and queries on the new database drivers still count as `db`.
+
+## 0.1.0
+
+- First release: a `Server-Timing` header that adds up each request's queries, cache operations, Redis commands, outgoing HTTP requests, mail and SMS, with your own metrics and a production allow-list.

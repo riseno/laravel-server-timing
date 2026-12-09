@@ -2,11 +2,13 @@
 
 A [`Server-Timing`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Server-Timing) header for [Laravel Rust](https://laravel.com/rust), the counterpart of [beyondcode/laravel-server-timing](https://github.com/beyondcode/laravel-server-timing) for PHP. Laravel already traces each request's database queries, cache operations, Redis commands and outgoing HTTP requests (see [What's traced](https://laravel.com/rust/docs/tracing#whats-traced)). This crate adds them up for each request and sends them with the response, so the browser's devtools show where the time went, without a tracing backend.
 
-Requires Rust 1.99 or newer and `laravel-rust` 0.2.0:
+Requires Rust 1.99 or newer and `laravel-rust` 0.3.0:
 
 ```toml
-laravel-server-timing = "0.1"
+laravel-server-timing = "0.2"
 ```
+
+For `laravel-rust` 0.2, use `laravel-server-timing = "0.1"`.
 
 Register the provider in `src/app.rs`:
 
@@ -53,7 +55,7 @@ Pages can read the same metrics with `performance.getEntriesByType("navigation")
 
 A metric is left out when the request had none of its spans. Each metric sums its spans, so operations that ran at once, such as two requests joined, can add up to more than the time they took. A span inside another one counts once, as the outer one's: the query of the `database` cache store is cache time.
 
-The middleware runs after the `web` and `api` groups' own middleware, so `total` starts once the session is started, and the session's own query or cache read isn't in the metrics. Laravel Rust 0.2.0 doesn't trace views, so time rendering with [`measure`](#your-own-metrics).
+The middleware runs after the `web` and `api` groups' own middleware, so `total` starts once the session is started, and the session's own query or cache read isn't in the metrics. Laravel Rust 0.3.0 doesn't trace views, so time rendering with [`measure`](#your-own-metrics).
 
 ## Your own metrics
 
@@ -148,7 +150,7 @@ The testing environment has `APP_DEBUG` on, so every request is timed. Keep thes
 
 ## Not supported yet
 
-- Views, which Laravel Rust 0.2.0 doesn't trace: time rendering with `measure`.
+- Views, which Laravel Rust 0.3.0 doesn't trace: time rendering with `measure`.
 - The time before the middleware: the global middleware, starting the session and the CSRF check aren't in `total` or the metrics.
 - Work after the response is sent, such as a streamed body, or a task still running.
 - Each query as a metric of its own, or the slowest one: the metrics add up each kind.
