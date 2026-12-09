@@ -24,7 +24,6 @@ jobs:
     needs: version
     uses: ./.github/workflows/ci.yml
 
-  # No crates.io job yet: Cargo.toml has `publish = false`.
   release:
     needs: check
     runs-on: ubuntu-latest

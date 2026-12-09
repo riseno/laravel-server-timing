@@ -9,7 +9,6 @@ readme = "README.md"
 repository = "https://github.com/riseno/laravel-server-timing"
 keywords = ["laravel", "server-timing", "performance", "devtools", "tracing"]
 categories = ["web-programming", "development-tools::profiling"]
-publish = false
 # Git already leaves these out. This keeps them out when packaging outside git too.
 exclude = [".env", "*.sqlite*"]
 

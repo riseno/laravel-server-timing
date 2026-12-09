@@ -2,10 +2,10 @@
 
 A [`Server-Timing`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Server-Timing) header for [Laravel Rust](https://laravel.com/rust), the counterpart of [beyondcode/laravel-server-timing](https://github.com/beyondcode/laravel-server-timing) for PHP. Laravel already traces each request's database queries, cache operations, Redis commands and outgoing HTTP requests (see [What's traced](https://laravel.com/rust/docs/tracing#whats-traced)). This crate adds them up for each request and sends them with the response, so the browser's devtools show where the time went, without a tracing backend.
 
-Requires Rust 1.99 or newer and `laravel-rust` 0.2.0. The crate isn't on crates.io yet:
+Requires Rust 1.99 or newer and `laravel-rust` 0.2.0:
 
 ```toml
-laravel-server-timing = { git = "https://github.com/riseno/laravel-server-timing" }
+laravel-server-timing = "0.1"
 ```
 
 Register the provider in `src/app.rs`:
