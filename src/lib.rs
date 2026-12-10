@@ -16,14 +16,13 @@
 //! application takes. Where no request may be timed, the provider adds nothing.
 
 mod config;
-mod header;
+mod http;
 mod layer;
-mod middleware;
 mod provider;
 mod timing;
 
 pub use config::ServerTimingConfig;
+pub use http::middleware::server_timing;
 pub use layer::layer;
-pub use middleware::server_timing;
 pub use provider::ServerTimingServiceProvider;
 pub use timing::{ServerTiming, measure, start, stop};

@@ -9,7 +9,7 @@ use tracing::Span;
 use tracing_subscriber::Registry;
 use tracing_subscriber::registry::LookupSpan;
 
-use crate::header::{self, Metric};
+use crate::http::header::{self, Metric};
 use crate::layer::KINDS;
 
 /// The metrics of the request at hand, to add your own to its `Server-Timing` header.
