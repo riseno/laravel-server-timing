@@ -7,6 +7,7 @@ description = "A Server-Timing header for Laravel Rust: where each request's tim
 license = "MIT"
 readme = "README.md"
 repository = "https://github.com/riseno/laravel-server-timing"
+homepage = "https://packages.atomesh.io/packages/laravel-server-timing"
 keywords = ["laravel", "server-timing", "performance", "devtools", "tracing"]
 categories = ["web-programming", "development-tools::profiling"]
 # Git already leaves these out. This keeps them out when packaging outside git too.
