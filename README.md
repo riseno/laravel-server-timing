@@ -8,12 +8,12 @@ Laravel already traces each request's queries, cache operations, Redis commands 
 
 ## Requirements
 
-Rust 1.99 or newer and `laravel-rust` 0.3.0. For `laravel-rust` 0.2, use `laravel-server-timing = "0.1"`.
+Rust 1.99 or newer and `laravel-rust` 0.4.0. For `laravel-rust` 0.3, use `laravel-server-timing = "0.2"`; for 0.2, use `"0.1"`.
 
 ## Install
 
 ```toml
-laravel-server-timing = "0.2"
+laravel-server-timing = "0.3"
 ```
 
 ## At a glance
@@ -212,7 +212,7 @@ async fn the_report_runs_four_queries(app: Application) {
 
 Not supported yet:
 
-- Views, which Laravel Rust 0.3.0 doesn't trace: time rendering with `measure`.
+- Views, which Laravel Rust 0.4.0 doesn't trace: time rendering with `measure`.
 - The time before the middleware: the global middleware, starting the session and the CSRF check.
 - Work after the response is sent, such as a streamed body, or a task still running.
 - Each query as a metric of its own, or the slowest one: the metrics add up each kind.
