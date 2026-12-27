@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- Supports `laravel-rust` 0.7.0, which it now requires. For `laravel-rust` 0.5, stay on 0.4.
+- No changes to the crate's API: the breaking changes in 0.6.0 and 0.7.0 don't touch it.
+
 ## 0.4.0
 
 - Supports `laravel-rust` 0.5.0, which it now requires. For `laravel-rust` 0.4, stay on 0.3.
